@@ -1,0 +1,6 @@
+function e(e){let t=document.createElement(`pre`);t.id=`medidor`,t.style.cssText=`position:fixed;z-index:20;left:8px;top:calc(var(--alto)*.33);margin:0;padding:10px 12px;font:500 13px/1.45 ui-monospace,Menlo,monospace;color:#f1e4c8;background:#07120ee6;pointer-events:none;white-space:pre`,document.body.append(t);let n={portada:`Imagen y título`,codigo:`Código`,archivos:`Archivos`,texturas:`Texturas`,programas:`Programas`,listo3d:`3D listo`,granos:`Granos listos`,finales:`Todo listo`},r=0,i=performance.now(),a=i,o=0,s=999,c=0,l=()=>{t.textContent=`${Object.entries(n).map(([t,n])=>`${n.padEnd(16)}${e[t]===void 0?`…`:`${(e[t]/1e3).toFixed(2)} s`}`).join(`
+`)}
+${`FPS ahora`.padEnd(16)}${c}
+${`FPS mínimo`.padEnd(16)}${s===999?`…`:s}
+${`Peor cuadro`.padEnd(16)}${Math.round(o)} ms
+${`Nitidez`.padEnd(16)}${e.nitidez?.()??``}`},u=t=>{e.finales&&(o=Math.max(o,t-a)),a=t,r++,t-i>1e3&&(c=Math.round(r*1e3/(t-i)),e.finales&&(s=Math.min(s,c)),r=0,i=t,l()),requestAnimationFrame(u)};requestAnimationFrame(u),l()}export{e as mostrar};
